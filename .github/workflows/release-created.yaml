@@ -8,11 +8,12 @@ concurrency:
   cancel-in-progress: false
 on:
   release:
+    # Not "created": it also fires for draft releases.
     types:
-      - created
+      - published
 jobs:
   released:
-    uses: kare/github/.github/workflows/go-release.yaml@0.3.4
-    inputs:
+    uses: kare/github/.github/workflows/go-release.yaml@main
+    with:
       go_module_path: kkn.fi/rot13
       version: ${{ github.event.release.tag_name }}
